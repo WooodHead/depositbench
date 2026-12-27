@@ -1,0 +1,32 @@
+name = "depositbench"
+main = "worker.mjs"
+compatibility_date = "2026-04-01"
+workers_dev = false
+preview_urls = false
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+html_handling = "none"
+run_worker_first = true
+
+[env.prod]
+name = "depositbench"
+workers_dev = false
+
+[[env.prod.routes]]
+pattern = "depositbench.windseed.app/*"
+zone_name = "windseed.app"
+
+[[env.prod.services]]
+binding = "WINDSEED_AUTH"
+service = "windseed-app"
+
+[[env.prod.d1_databases]]
+binding = "DB"
+database_name = "depositbench-db"
+database_id = "c1b3e3eb-14e3-489c-8942-2fb6fd0fbc9b"
+migrations_dir = "migrations"
+
+[env.prod.vars]
+WINDSEED_ACCOUNT_ORIGIN = "https://windseed.app"

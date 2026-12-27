@@ -1,0 +1,194 @@
+/* DepositBench 四页签工作台样式：简洁单层卡片，零嵌套边框 */
+.db-studio-head {
+  padding: 28px 0 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.db-studio-head h1 { font-size: clamp(22px, 3vw, 28px); }
+.db-acct-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.db-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 22px;
+}
+.db-tab {
+  padding: 10px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-weight: 600;
+  font-size: 14px;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.db-tab.is-active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.db-panel { display: none; }
+.db-panel.is-active { display: grid; gap: 20px; }
+
+.db-work-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.db-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+}
+.db-card h2 { font-size: 17px; }
+.db-card h3 { font-size: 15px; }
+.db-form-grid {
+  display: grid;
+  gap: 12px;
+}
+.db-check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.db-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.db-kpi {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.db-card .db-table-wrap {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.db-kpi span { display: block; font-size: 12px; color: var(--ink-muted); }
+.db-kpi strong { display: block; font-size: 17px; font-family: var(--font-mono); margin-top: 3px; white-space: nowrap; }
+.db-kpi strong.is-copper { color: var(--copper); }
+.db-kpi strong.is-teal { color: var(--accent); }
+
+.db-qa-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.db-qa-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  background: var(--bg);
+  font-size: 14px;
+}
+.db-qa-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.db-qa-pill.is-ok { background: var(--ok-soft); color: var(--ok); }
+.db-qa-pill.is-warn { background: var(--copper-soft); color: var(--copper); }
+
+.db-textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  background: var(--surface);
+  color: var(--ink);
+}
+.db-notice {
+  background: var(--copper-soft);
+  color: var(--copper);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.db-notice-ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.db-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.db-pre {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+}
+.db-flag {
+  display: inline-block;
+  margin: 1px 4px 1px 0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--copper-soft);
+  color: var(--copper);
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+.db-status { font-size: 13px; color: var(--accent); min-height: 18px; }
+.db-share-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  background: var(--bg);
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .db-work-grid { grid-template-columns: 1fr; }
+  .db-kpi-row { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) {
+  .db-kpi-row { grid-template-columns: 1fr; }
+  .db-tab { padding: 8px 10px; font-size: 13px; }
+}
